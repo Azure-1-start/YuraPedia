@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YuraPedia - Digital Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Reset & Base ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #060914; /* Sedikit lebih gelap agar lebih clean */
+      background-image: radial-gradient(circle at 10% 10%, #172554 0%, transparent 40%), 
+                        radial-gradient(circle at 90% 90%, #0c183a 0%, transparent 40%);
+      color: #cbd5e1;
+      line-height: 1.5; /* Lebih rapat agar tidak berantakan */
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== Loading Screen (Optimized) ===== */
+    #loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #060914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      flex-direction: column;
+    }
+    .spinner {
+      width: 40px; /* Sedikit lebih kecil */
+      height: 40px;
+      border: 3px solid rgba(77, 163, 255, 0.1);
+      border-top: 3px solid #4da3ff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* ===== Container (Optimized) ===== */
+    .container {
+      max-width: 600px; /* Lebih ramping agar rapi di desktop */
+      margin: 40px auto; /* Margin atas-bawah dikurangi */
+      padding: 15px; /* Padding dikurangi */
+    }
+
+    /* ===== Header (Significantly Downsized) ===== */
+    header {
+      text-align: center;
+      margin-bottom: 25px; /* Spasi dikurangi */
+    }
+    h1 {
+      font-size: 2rem; /* Jauh lebih kecil, proporsional */
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+      /* Efek Neon Halus */
+      text-shadow: 0 0 10px rgba(77, 163, 255, 0.7);
+    }
+    .tagline {
+      color: #94a3b8;
+      font-size: 0.8rem; /* Lebih kecil */
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Cards (Glassmorphism & Spacing Optimized) ===== */
+    .card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px; /* Border radius diperkecil */
+      padding: 18px; /* Padding dalam dikurangi */
+      margin-bottom: 15px; /* Jarak antar kartu dikurangi */
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px); /* Efek angkat lebih halus */
+      border-color: rgba(77, 163, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    h2 {
+      color: #4da3ff;
+      font-size: 1.1rem; /* Ukuran H2 dikurangi */
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== List Harga Table (Cleaned) ===== */
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem; /* Ukuran teks isi dikurangi */
+    }
+    .price-table td {
+      padding: 8px 0; /* Spasi antar baris dikurangi */
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .price-table tr:last-child td { border-bottom: none; }
+    .price-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+      color: #10b981; /* Hijau neon */
+    }
+
+    /* ===== Lists (Optimized) ===== */
+    ol, ul {
+      padding-left: 18px;
+      font-size: 0.9rem; /* Ukuran teks isi dikurangi */
+      color: #e2e8f0;
+    }
+    li { margin-bottom: 5px; } /* Spasi antar poin dikurangi */
+
+    /* ===== Button (Optimized) ===== */
+    .btn-container { 
+      text-align: center; 
+      margin-top: 30px; /* Spasi atas dikurangi */
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px; /* Ukuran tombol proporsional */
+      background: #4da3ff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px; /* Border radius disesuaikan */
+      font-weight: 600;
+      font-size: 0.95rem; /* Ukuran teks tombol disesuaikan */
+      box-shadow: 0 4px 15px rgba(77, 163, 255, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #3b82f6;
+      box-shadow: 0 6px 20px rgba(77, 163, 255, 0.5);
+    }
+    .btn:active { transform: translateY(1px) scale(0.98); }
+
+    /* ===== Footer Teks ===== */
+    .footer-text {
+      margin-top: 15px;
+      font-size: 0.7rem;
+      color: #64748b;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== Fade-in Animation ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.6s forwards ease-out;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <p style="margin-top: 10px; font-size: 0.7rem; color: #4da3ff; letter-spacing: 1px;">MEMUAT...</p>
+</div>
+
+<div class="container">
+  <header class="fade-in">
+    <h1>YURA PEDIA</h1>
+    <p class="tagline">Store Digital & Jasa OTP</p>
+  </header>
+
+  <div class="card fade-in delay-1">
+  <h2>💰 Daftar Harga</h2>
+  <table class="price-table" id="priceTable">
+    <tr>
+      <th>Negara</th>
+      <th>Harga</th>
+    </tr>
+    <!-- 12 negara populer -->
+    <tr>
+      <td>🇮🇩 Indonesia</td>
+      <td>Rp 5.000</td>
+    </tr>
+    <tr>
+      <td>🇺🇸 USA</td>
+      <td>Rp 8.000</td>
+    </tr>
+    <tr>
+      <td>🇯🇵 Japan</td>
+      <td>Rp 10.000</td>
+    </tr>
+    <tr>
+      <td>🇰🇷 South Korea</td>
+      <td>Rp 10.000</td>
+    </tr>
+    <tr>
+      <td>🇬🇧 United Kingdom</td>
+      <td>Rp 9.000</td>
+    </tr>
+    <tr>
+      <td>🇨🇦 Canada</td>
+      <td>Rp 8.500</td>
+    </tr>
+    <tr>
+      <td>🇦🇺 Australia</td>
+      <td>Rp 9.500</td>
+    </tr>
+    <tr>
+      <td>🇮🇳 India</td>
+      <td>Rp 6.000</td>
+    </tr>
+    <tr>
+      <td>🇧🇷 Brazil</td>
+      <td>Rp 7.000</td>
+    </tr>
+    <tr>
+      <td>🇷🇺 Russia</td>
+      <td>Rp 7.500</td>
+    </tr>
+    <tr>
+      <td>🇸🇬 Singapore</td>
+      <td>Rp 9.500</td>
+    </tr>
+    <tr>
+      <td>🇲🇾 Malaysia</td>
+      <td>Rp 6.500</td>
+    </tr>
+  </table>
+
+  <!-- Collapsible untuk negara tambahan -->
+  <button onclick="toggleCountries()" style="margin-top:10px; cursor:pointer;">
+    🌍 Lihat Semua Negara
+  </button>
+  <div id="allCountries" style="display:none; margin-top:10px;">
+    <table class="price-table">
+      <!-- Lebih banyak negara tambahan -->
+      <tr><td>🇵🇭 Philippines</td><td>Rp 6.500</td></tr>
+      <tr><td>🇩🇪 Germany</td><td>Rp 9.000</td></tr>
+      <tr><td>🇫🇷 France</td><td>Rp 9.000</td></tr>
+      <tr><td>🇳🇱 Netherlands</td><td>Rp 8.500</td></tr>
+      <tr><td>🇪🇸 Spain</td><td>Rp 8.500</td></tr>
+      <tr><td>🇹🇷 Turkey</td><td>Rp 7.000</td></tr>
+      <tr><td>🇿🇦 South Africa</td><td>Rp 7.500</td></tr>
+      <tr><td>🇲🇽 Mexico</td><td>Rp 7.500</td></tr>
+      <tr><td>🇮🇹 Italy</td><td>Rp 9.000</td></tr>
+      <tr><td>🇨🇭 Switzerland</td><td>Rp 9.500</td></tr>
+      <tr><td>🇸🇪 Sweden</td><td>Rp 9.000</td></tr>
+      <tr><td>🇳🇴 Norway</td><td>Rp 9.000</td></tr>
+      <tr><td>🇫🇮 Finland</td><td>Rp 9.000</td></tr>
+      <tr><td>🇩🇰 Denmark</td><td>Rp 9.000</td></tr>
+      <tr><td>🇦🇹 Austria</td><td>Rp 9.000</td></tr>
+      <tr><td>🇧🇪 Belgium</td><td>Rp 8.500</td></tr>
+      <tr><td>🇵🇱 Poland</td><td>Rp 8.000</td></tr>
+      <tr><td>🇨🇿 Czech Republic</td><td>Rp 8.000</td></tr>
+      <tr><td>🇦🇪 UAE</td><td>Rp 9.500</td></tr>
+      <tr><td>🇸🇦 Saudi Arabia</td><td>Rp 9.500</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleCountries() {
+  const div = document.getElementById("allCountries");
+  div.style.display = div.style.display === "none" ? "block" : "none";
+}
+</script>
+
+  <div class="card fade-in delay-2">
+    <h2>📖 Cara Order</h2>
+    <ol>
+      <li>Pilih layanan yang dibutuhkan.</li>
+      <li>Hubungi Admin via Telegram.</li>
+      <li>Lakukan pembayaran.</li>
+      <li>Proses & Nomor dikirim.</li>
+    </ol>
+  </div>
+
+  <div class="card fade-in delay-3">
+    <h2>⚠️ Aturan Layanan</h2>
+    <ul>
+      <li>Garansi OTP gagal. No refund setelah sukses.</li>
+      <li>Gunakan dengan bijak & legal.</li>
+    </ul>
+  </div>
+
+  <div class="btn-container fade-in delay-4">
+    <a href="https://t.me/YuraPediaID" class="btn">
+      <span>📩 Hubungi Admin</span>
+    </a>
+    <p class="footer-text">© 2024 YuraPedia. Trusted & Fast.</p>
+  </div>
+</div>
+
+<script>
+  // Script Loading Screen (Lebih Cepat)
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+      loader.style.opacity = '0';
+      loader.style.transition = 'opacity 0.3s ease';
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 300);
+    }, 800); // Waktu loading dikurangi
+  });
+</script>
+
+</body>
+</html>
